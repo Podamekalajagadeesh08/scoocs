@@ -73,6 +73,13 @@ export default function StoryThankYou({ mood = "happy", publicId, accessKey, des
           <button type="button" className="btn btn-secondary" onClick={onShareAnother}>Share another moment</button>
         )}
       </div>
+
+      <p className="small muted" style={{ marginTop: 20 }}>
+        Follow for updates on{" "}
+        <a href="https://www.instagram.com/scooos.perspective/" target="_blank" rel="noreferrer">
+          @scooos.perspective
+        </a>
+      </p>
     </div>
   );
 }

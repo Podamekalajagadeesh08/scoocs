@@ -62,3 +62,36 @@ export function Leaf({ className = "", size = 44 }: { className?: string; size?:
     </svg>
   );
 }
+
+export function Cloud({ className = "", size = 56 }: { className?: string; size?: number }) {
+  return (
+    <svg className={className} width={size} height={size * 0.62} viewBox="0 0 80 50" aria-hidden="true">
+      <path d="M20 40c-8 0-14-5-14-12s6-12 13-11c2-7 8-12 16-12 9 0 16 6 17 14 7 0 13 5 13 11s-6 10-13 10H20Z" fill="#FFFDFC" stroke="#C9B8A6" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function Flower({ className = "", size = 44 }: { className?: string; size?: number }) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="24" r="9" fill="#F2D9C4" stroke="#B89A72" strokeWidth="1.8" />
+      <circle cx="22" cy="32" r="9" fill="#F2D9C4" stroke="#B89A72" strokeWidth="1.8" />
+      <circle cx="42" cy="32" r="9" fill="#F2D9C4" stroke="#B89A72" strokeWidth="1.8" />
+      <circle cx="27" cy="41" r="9" fill="#F2D9C4" stroke="#B89A72" strokeWidth="1.8" />
+      <circle cx="37" cy="41" r="9" fill="#F2D9C4" stroke="#B89A72" strokeWidth="1.8" />
+      <circle cx="32" cy="33" r="7" fill="#E7CFAF" stroke="#B89A72" strokeWidth="1.8" />
+      <path d="M32 48v12" stroke="#7E9481" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M32 54c-6-2-10-1-12 2 5 2 10 1 12-2Z" fill="#CBD9C9" stroke="#7E9481" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+export function Note({ className = "", size = 48 }: { className?: string; size?: number }) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M12 8h40v36l-12 12H12V8Z" fill="#FFF6E8" stroke="#B89A72" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M40 56V44h12" fill="#F0E2CE" stroke="#B89A72" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M22 24h20M22 32h16" stroke="#C9B8A6" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  );
+}

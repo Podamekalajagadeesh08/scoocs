@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { EMOTIONS, emotionMeta } from "@/lib/utils";
-import { Buddy, Heart, Leaf, Sparkle } from "@/components/Doodles";
+import { Buddy, Cloud, Flower, Heart, Leaf, Note, Sparkle } from "@/components/Doodles";
 import StoryThankYou from "@/components/StoryThankYou";
 
 const PROMPTS = [
@@ -81,11 +81,24 @@ export default function Home() {
             <div className="hero-trust reveal d5" aria-label="trust points">
               <span>Anonymous</span><span>No account</span><span>Consent first</span>
             </div>
-            <div className="hero-buddy doodle-float" aria-hidden="true"><Buddy mood={heroMood} size={132} /></div>
+            <div className="hero-doodles" aria-hidden="true">
+              <span className="d-buddy doodle-buddy"><Buddy mood={heroMood} size={132} /></span>
+              <span className="d-cloud doodle-cloud"><Cloud size={58} /></span>
+              <span className="d-cloud-1 doodle-cloud"><Cloud size={44} /></span>
+              <span className="d-cloud-2 doodle-cloud"><Cloud size={36} /></span>
+              <span className="d-flower doodle-flower"><Flower size={46} /></span>
+              <span className="d-sparkle-1 doodle-sparkle"><Sparkle size={26} /></span>
+              <span className="d-sparkle-2 doodle-sparkle"><Sparkle size={20} /></span>
+              <span className="d-heart doodle-heart"><Heart size={26} /></span>
+              <span className="d-heart-1 doodle-heart"><Heart size={24} /></span>
+              <span className="d-heart-2 doodle-heart"><Heart size={20} /></span>
+              <span className="d-heart-3 doodle-heart"><Heart size={18} /></span>
+              <span className="d-heart-4 doodle-heart"><Heart size={16} /></span>
+            </div>
           </div>
 
-          <div className="hero-note reveal d3">
-            <div className="hero-side-doodle doodle-float" aria-hidden="true"><Sparkle size={26} /></div>
+          <div className="hero-note reveal d3" style={{ animationName: "fadeUpTilt" }}>
+            <span className="note-buddy doodle-buddy" aria-hidden="true"><Buddy mood={heroMood} size={58} /></span>
             <p className="quote">“Your story might be exactly what someone else needs to hear.”</p>
             <p>How are you feeling today?</p>
             <div className="pill-row" style={{ marginTop: 14 }}>
@@ -103,15 +116,17 @@ export default function Home() {
       <section className="section section-soft" id="stories">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Little stories</span>
+            <span className="eyebrow"><span className="head-sparkle doodle-sparkle" aria-hidden="true"><Sparkle size={16} /></span> Little stories</span>
             <h2>Words that feel like home</h2>
             <p>Simple, honest moments — the kind we hold with care.</p>
           </div>
           <div className="grid-3">
             {DEMO_STORIES.map((s, i) => {
               const m = emotionMeta(s.emotion);
+              const Doodle = i === 0 ? Heart : i === 1 ? Cloud : Flower;
               return (
                 <div className={`card story-card reveal d${i + 1}`} key={s.title}>
+                  <span className="card-doodle doodle-heart" aria-hidden="true"><Doodle size={48} /></span>
                   <div className="story-meta">{m.label} {m.emoji}</div>
                   <h3 style={{ fontSize: "1.35rem", marginBottom: 4 }}>{s.title}</h3>
                   <p className="story-text" style={{ fontSize: "1.2rem" }}>“{s.text}”</p>
@@ -129,9 +144,9 @@ export default function Home() {
             <h2>Simple. Safe. Human.</h2>
           </div>
           <div className="grid-3">
-            <div className="card reveal d1"><div className="card-icon" aria-hidden="true"><Heart size={20} /></div><span className="step">01</span><h3>Write</h3><p>Share a real moment, anonymously. No account needed.</p></div>
-            <div className="card reveal d2"><div className="card-icon" aria-hidden="true"><Sparkle size={20} /></div><span className="step">02</span><h3>Be heard</h3><p>Get a gentle human perspective in your private space.</p></div>
-            <div className="card reveal d3"><div className="card-icon" aria-hidden="true"><Leaf size={20} /></div><span className="step">03</span><h3>You choose</h3><p>Nothing goes public without your clear permission.</p></div>
+            <div className="card reveal d1"><span className="card-doodle doodle-heart" aria-hidden="true"><Heart size={46} /></span><div className="card-icon" aria-hidden="true"><Heart size={20} /></div><span className="step">01</span><h3>Write</h3><p>Share a real moment, anonymously. No account needed.</p></div>
+            <div className="card reveal d2"><span className="card-doodle doodle-sparkle" aria-hidden="true"><Sparkle size={46} /></span><div className="card-icon" aria-hidden="true"><Sparkle size={20} /></div><span className="step">02</span><h3>Be heard</h3><p>Get a gentle human perspective in your private space.</p></div>
+            <div className="card reveal d3"><span className="card-doodle doodle-flower" aria-hidden="true"><Flower size={46} /></span><div className="card-icon" aria-hidden="true"><Leaf size={20} /></div><span className="step">03</span><h3>You choose</h3><p>Nothing goes public without your clear permission.</p></div>
           </div>
         </div>
       </section>
@@ -145,7 +160,7 @@ export default function Home() {
           </div>
 
           <div className="share-layout">
-            <div className="form-card reveal d1">
+            <div className="form-card reveal d1" style={{ animationName: "fadeUpTiltSoft" }}>
               {result ? (
                 <StoryThankYou
                   mood={mood}
@@ -209,6 +224,30 @@ export default function Home() {
               </div>
             </aside>
           </div>
+        </div>
+      </section>
+
+      <section className="section" id="cta">
+        <div className="container cta-inner" style={{ textAlign: "center", maxWidth: 720 }}>
+          <span className="cta-buddy doodle-buddy" aria-hidden="true"><Buddy mood="happy" size={92} /></span>
+          <span className="cta-note doodle-note" aria-hidden="true"><Note size={46} /></span>
+          <span className="cta-flower doodle-flower" aria-hidden="true"><Flower size={44} /></span>
+          <span className="cta-sparkle doodle-sparkle" aria-hidden="true"><Sparkle size={28} /></span>
+          <span className="cta-cloud doodle-cloud" aria-hidden="true"><Cloud size={46} /></span>
+          <span className="cta-cloud-2 doodle-cloud" aria-hidden="true"><Cloud size={34} /></span>
+          <span className="cta-heart doodle-heart" aria-hidden="true"><Heart size={22} /></span>
+          <span className="cta-heart-2 doodle-heart" aria-hidden="true"><Heart size={18} /></span>
+          <span className="cta-heart-3 doodle-heart" aria-hidden="true"><Heart size={16} /></span>
+          <span className="eyebrow">Share what really happened</span>
+          <h2 style={{ fontSize: "clamp(2rem, 4vw, 3rem)", marginBottom: 14 }}>No name. No account. Just your moment.</h2>
+          <p className="muted" style={{ marginBottom: 24 }}>Write in your own words. If it’s selected, we’ll bring it to life on Instagram — and we’ll only post publicly with your permission.</p>
+          <a className="btn btn-primary" href="#share">Share your story</a>
+          <p className="small" style={{ marginTop: 18 }}>
+            Follow for updates on{" "}
+            <a href="https://www.instagram.com/scooos.perspective/" target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>
+              @scooos.perspective
+            </a>
+          </p>
         </div>
       </section>
 
