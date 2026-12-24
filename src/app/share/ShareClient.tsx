@@ -1,9 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
 import { EMOTIONS } from "@/lib/utils";
 import { Buddy, Heart } from "@/components/Doodles";
+import StoryThankYou from "@/components/StoryThankYou";
 
 const MOOD_MAP: Record<string, string> = { love: "love", friendship: "happy", family: "calm", loneliness: "sad", happiness: "happy", overthinking: "scared", expectations: "scared", self_respect: "angry", life_experiences: "calm", unspoken_thoughts: "sad", other: "calm" };
 
@@ -25,12 +25,9 @@ export default function ShareClient() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<{ publicId: string; accessKey: string; description: string } | null>(null);
-  const [copied, setCopied] = useState("");
 
   const mood = (MOOD_MAP[form.emotion] || "calm") as "happy" | "calm" | "love" | "sad" | "angry" | "scared";
   function set<K extends keyof typeof form>(k: K, v: (typeof form)[K]) { setForm((f) => ({ ...f, [k]: v })); }
-
-  const privateLink = result ? `${typeof window !== "undefined" ? window.location.origin : ""}/my/${result.publicId}?key=${encodeURIComponent(result.accessKey)}` : "";
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -48,40 +45,18 @@ export default function ShareClient() {
     } finally { setSubmitting(false); }
   }
 
-  async function copy(text: string, label: string) {
-    try { await navigator.clipboard.writeText(text); setCopied(label); setTimeout(() => setCopied(""), 1800); } catch { /* ignore */ }
-  }
-
   if (result) {
     return (
       <div className="form-wrap">
         <div className="narrow">
-          <div className="form-card" style={{ textAlign: "center", position: "relative", overflow: "hidden" }}>
-            <div className="doodle-float" style={{ display: "inline-block", marginBottom: 6 }} aria-hidden="true"><Buddy mood={mood} size={96} /></div>
-            <span className="eyebrow" style={{ justifyContent: "center" }}>Thank you for trusting us</span>
-            <h1 style={{ fontSize: "2.6rem", marginBottom: 10 }}>Your story reached us safely</h1>
-            <p className="muted" style={{ marginBottom: 8 }}>It’s private. Take a moment — and save your private key below.</p>
-
-            <div className="key-box">
-              <p style={{ margin: 0, fontWeight: 700, color: "var(--ink)" }}>Your private access key</p>
-              <p className="small" style={{ margin: "6px 0 0" }}>This is the only way to view replies or manage this story without an account. Save it somewhere safe — we can’t recover it.</p>
-              <code className="key-value">{result.accessKey}</code>
-              <div style={{ display: "flex", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
-                <button className="btn btn-secondary btn-small" onClick={() => copy(result.accessKey, "key")}>{copied === "key" ? "Copied!" : "Copy key"}</button>
-                <button className="btn btn-secondary btn-small" onClick={() => copy(privateLink, "link")}>{copied === "link" ? "Copied!" : "Copy private link"}</button>
-              </div>
-            </div>
-
-            <div className="detail-box" style={{ textAlign: "left" }}>
-              <h4>What you shared</h4>
-              <p>{result.description}</p>
-              <p className="small" style={{ marginTop: 12 }}>ID: {result.publicId}</p>
-            </div>
-
-            <div style={{ marginTop: 24, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <Link className="btn btn-primary" href={`/my/${result.publicId}?key=${encodeURIComponent(result.accessKey)}`}>Open your private space</Link>
-              <button type="button" className="btn btn-secondary" onClick={() => { setResult(null); setCopied(""); setError(""); setForm({ title: "", emotion: "unspoken_thoughts", description: "", nickname: "", instagram: "", visibility: "private", confirmReal: false }); }}>Share another moment</button>
-            </div>
+          <div className="form-card" style={{ position: "relative", overflow: "hidden" }}>
+            <StoryThankYou
+              mood={mood}
+              publicId={result.publicId}
+              accessKey={result.accessKey}
+              description={result.description}
+              onShareAnother={() => { setResult(null); setError(""); setForm({ title: "", emotion: "unspoken_thoughts", description: "", nickname: "", instagram: "", visibility: "private", confirmReal: false }); }}
+            />
           </div>
         </div>
       </div>

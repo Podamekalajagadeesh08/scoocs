@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { EMOTIONS, emotionMeta } from "@/lib/utils";
 import { Buddy, Heart, Leaf, Sparkle } from "@/components/Doodles";
+import StoryThankYou from "@/components/StoryThankYou";
 
 const PROMPTS = [
   "I felt lonely",
@@ -30,8 +31,7 @@ export default function Home() {
   const [form, setForm] = useState({ title: "", emotion: "unspoken_thoughts", description: "", nickname: "", visibility: "private" as "private" | "public_request", confirmReal: false });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [result, setResult] = useState<{ publicId: string; accessKey: string } | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [result, setResult] = useState<{ publicId: string; accessKey: string; description: string } | null>(null);
 
   const mood = (MOOD_MAP[form.emotion] || "calm") as Mood;
   const heroMood = (emotionMeta(feeling).mood as Mood) || "happy";
@@ -51,8 +51,6 @@ export default function Home() {
     document.getElementById("share")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  const privateLink = result ? `${typeof window !== "undefined" ? window.location.origin : ""}/my/${result.publicId}?key=${encodeURIComponent(result.accessKey)}` : "";
-
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setError("");
     if (form.description.trim().length < 20) return setError("Please share a little more (at least 20 characters).");
@@ -62,13 +60,9 @@ export default function Home() {
       const r = await fetch("/api/submissions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
       const data = await r.json();
       if (!r.ok) throw new Error(data.error || "Something went wrong.");
-      setResult({ publicId: data.publicId, accessKey: data.accessKey });
+      setResult({ publicId: data.publicId, accessKey: data.accessKey, description: data.description });
     } catch (err: unknown) { setError(err instanceof Error ? err.message : "Something went wrong."); }
     finally { setSubmitting(false); }
-  }
-
-  async function copyLink() {
-    try { await navigator.clipboard.writeText(privateLink); setCopied(true); setTimeout(() => setCopied(false), 1600); } catch {}
   }
 
   return (
@@ -153,21 +147,13 @@ export default function Home() {
           <div className="share-layout">
             <div className="form-card reveal d1">
               {result ? (
-                <div style={{ textAlign: "center" }}>
-                  <div className="doodle-float" style={{ display: "inline-block", marginBottom: 8 }} aria-hidden="true"><Buddy mood={mood} size={92} /></div>
-                  <span className="eyebrow" style={{ justifyContent: "center" }}>Received safely</span>
-                  <h3 style={{ fontSize: "2rem", marginBottom: 8 }}>Thank you for trusting us</h3>
-                  <p className="muted">Save your private link to come back for replies.</p>
-                  <div className="key-box">
-                    <p style={{ margin: 0, fontWeight: 700, color: "var(--ink)" }}>Your private link</p>
-                    <code className="key-value">{privateLink}</code>
-                    <div style={{ display: "flex", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
-                      <button className="btn btn-secondary btn-small" onClick={copyLink} type="button">{copied ? "Copied!" : "Copy link"}</button>
-                      <a className="btn btn-primary btn-small" href={privateLink}>Open private space</a>
-                    </div>
-                  </div>
-                  <button type="button" className="btn btn-ghost" onClick={() => { setResult(null); setError(""); setCopied(false); setForm({ title: "", emotion: feeling, description: "", nickname: "", visibility: "private", confirmReal: false }); }}>Share another</button>
-                </div>
+                <StoryThankYou
+                  mood={mood}
+                  publicId={result.publicId}
+                  accessKey={result.accessKey}
+                  description={result.description}
+                  onShareAnother={() => { setResult(null); setError(""); setForm({ title: "", emotion: feeling, description: "", nickname: "", visibility: "private", confirmReal: false }); }}
+                />
               ) : (
                 <form onSubmit={submit}>
                   <div className="form-grid">
