@@ -362,16 +362,27 @@ h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 10px; }
 .cta-heart-2 { position: absolute; left: -18px; top: -4px; animation-delay: 1s; }
 .cta-heart-3 { position: absolute; right: -36px; top: -40px; animation-delay: 1.4s; }
 
-/* Animations */
-.reveal { opacity: 0; transform: translateY(18px); animation: fadeUp .75s cubic-bezier(.22,1,.36,1) both; }
-.reveal-soft { opacity: 0; transform: translateY(10px) scale(.985); animation: fadeUp .7s cubic-bezier(.22,1,.36,1) both; }
+/* Animations
+   Base styles stay visible (opacity 1) and animation fill is `backwards` only:
+   the hidden state comes from the keyframe `from`, so once an entrance finishes
+   the element falls back to normal styles — no invisible cards, and hover/tilt
+   transforms (which animations would otherwise override) keep working. */
+.reveal { animation: fadeUp .75s cubic-bezier(.22,1,.36,1) backwards; }
+.reveal-soft { animation: fadeUpSoft .7s cubic-bezier(.22,1,.36,1) backwards; }
 .d1 { animation-delay: .06s; }
 .d2 { animation-delay: .14s; }
 .d3 { animation-delay: .22s; }
 .d4 { animation-delay: .30s; }
 .d5 { animation-delay: .38s; }
 .d6 { animation-delay: .46s; }
-@keyframes fadeUp { to { opacity: 1; transform: none; } }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fadeUpSoft {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
 @keyframes fadeUpTilt {
   from { opacity: 0; transform: perspective(2000px) rotateY(-6deg) rotateX(3deg) translateY(18px); }
   to { opacity: 1; transform: perspective(2000px) rotateY(-6deg) rotateX(3deg) translateY(0); }
