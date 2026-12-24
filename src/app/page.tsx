@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { EMOTIONS, emotionMeta } from "@/lib/utils";
 import { Buddy, Cloud, Flower, Heart, Leaf, Note, Sparkle } from "@/components/Doodles";
 import StoryThankYou from "@/components/StoryThankYou";
+import Tilt from "@/components/Tilt";
 
 const PROMPTS = [
   "I felt lonely",
@@ -26,9 +27,9 @@ const DEMO_STORIES = [
 ];
 
 export default function Home() {
-  const [feeling, setFeeling] = useState<string>("unspoken_thoughts");
+  const [feeling, setFeeling] = useState<string>("other");
   const [prompt, setPrompt] = useState("");
-  const [form, setForm] = useState({ title: "", emotion: "unspoken_thoughts", description: "", nickname: "", visibility: "private" as "private" | "public_request", confirmReal: false });
+  const [form, setForm] = useState({ title: "", emotion: "other", description: "", nickname: "", visibility: "private" as "private" | "public_request", confirmReal: false });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<{ publicId: string; accessKey: string; description: string } | null>(null);
@@ -125,12 +126,12 @@ export default function Home() {
               const m = emotionMeta(s.emotion);
               const Doodle = i === 0 ? Heart : i === 1 ? Cloud : Flower;
               return (
-                <div className={`card story-card reveal d${i + 1}`} key={s.title}>
+                <Tilt className={`card story-card reveal d${i + 1}`} key={s.title} max={12} depth={32}>
                   <span className="card-doodle doodle-heart" aria-hidden="true"><Doodle size={48} /></span>
                   <div className="story-meta">{m.label} {m.emoji}</div>
                   <h3 style={{ fontSize: "1.35rem", marginBottom: 4 }}>{s.title}</h3>
                   <p className="story-text" style={{ fontSize: "1.2rem" }}>“{s.text}”</p>
-                </div>
+                </Tilt>
               );
             })}
           </div>
@@ -144,9 +145,9 @@ export default function Home() {
             <h2>Simple. Safe. Human.</h2>
           </div>
           <div className="grid-3">
-            <div className="card reveal d1"><span className="card-doodle doodle-heart" aria-hidden="true"><Heart size={46} /></span><div className="card-icon" aria-hidden="true"><Heart size={20} /></div><span className="step">01</span><h3>Write</h3><p>Share a real moment, anonymously. No account needed.</p></div>
-            <div className="card reveal d2"><span className="card-doodle doodle-sparkle" aria-hidden="true"><Sparkle size={46} /></span><div className="card-icon" aria-hidden="true"><Sparkle size={20} /></div><span className="step">02</span><h3>Be heard</h3><p>Get a gentle human perspective in your private space.</p></div>
-            <div className="card reveal d3"><span className="card-doodle doodle-flower" aria-hidden="true"><Flower size={46} /></span><div className="card-icon" aria-hidden="true"><Leaf size={20} /></div><span className="step">03</span><h3>You choose</h3><p>Nothing goes public without your clear permission.</p></div>
+            <Tilt className="card reveal d1" max={12} depth={28}><span className="card-doodle doodle-heart" aria-hidden="true"><Heart size={46} /></span><div className="card-icon" aria-hidden="true"><Heart size={20} /></div><span className="step">01</span><h3>Write</h3><p>Share a real moment, anonymously. No account needed.</p></Tilt>
+            <Tilt className="card reveal d2" max={12} depth={28}><span className="card-doodle doodle-sparkle" aria-hidden="true"><Sparkle size={46} /></span><div className="card-icon" aria-hidden="true"><Sparkle size={20} /></div><span className="step">02</span><h3>Be heard</h3><p>Get a gentle human perspective in your private space.</p></Tilt>
+            <Tilt className="card reveal d3" max={12} depth={28}><span className="card-doodle doodle-flower" aria-hidden="true"><Flower size={46} /></span><div className="card-icon" aria-hidden="true"><Leaf size={20} /></div><span className="step">03</span><h3>You choose</h3><p>Nothing goes public without your clear permission.</p></Tilt>
           </div>
         </div>
       </section>
@@ -208,20 +209,20 @@ export default function Home() {
             </div>
 
             <aside className="share-aside">
-              <div className="mini-card reveal d2">
+              <Tilt className="mini-card reveal d2" max={10} depth={20}>
                 <h3>Need a start?</h3>
                 <div className="pill-row" style={{ marginTop: 10 }}>
                   {PROMPTS.slice(0, 6).map((p) => <button key={p} type="button" className="pill" onClick={() => pickPrompt(p)}>{p}</button>)}
                 </div>
-              </div>
-              <div className="mini-card reveal d3">
+              </Tilt>
+              <Tilt className="mini-card reveal d3" max={10} depth={20}>
                 <h3>Safe here</h3>
                 <ul className="mini-list">
                   <li>Anonymous, no account.</li>
                   <li>Private key to come back.</li>
                   <li>Public only with your consent.</li>
                 </ul>
-              </div>
+              </Tilt>
             </aside>
           </div>
         </div>

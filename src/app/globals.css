@@ -278,7 +278,7 @@ h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 10px; }
 }
 
 /* Thank you (post submission) */
-.thank-you { text-align: center; animation: fadeUp .5s cubic-bezier(.22,1,.36,1) both; }
+.thank-you { text-align: center; }
 .thank-you .doodle-float { display: inline-block; margin-bottom: 6px; }
 .thank-you .eyebrow { justify-content: center; margin-bottom: 10px; }
 .thank-title { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 10px; }
@@ -340,7 +340,7 @@ h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 10px; }
 .note-buddy { position: absolute; top: 14px; right: 14px; animation-delay: .2s; }
 
 /* Card doodles */
-.card { position: relative; overflow: hidden; }
+.card { position: relative; }
 .card h3 { padding-right: 64px; }
 .card-doodle { position: absolute; right: 14px; top: 12px; opacity: 0.85; pointer-events: none; }
 
@@ -383,17 +383,142 @@ h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 10px; }
 @keyframes gentlePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(184,111,82,0.18); } 50% { box-shadow: 0 0 0 8px rgba(184,111,82,0); } }
 .hero-badge { animation: fadeUp .7s cubic-bezier(.22,1,.36,1) both, gentlePulse 3.2s ease-in-out 1s infinite; }
 .card { will-change: transform; }
-.pill { transition: transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease; }
-.pill:hover { transform: translateY(-2px); }
-.pill:active { transform: translateY(0); }
+.pill { transition: transform .2s cubic-bezier(.22,1,.36,1), background .18s ease, border-color .18s ease, color .18s ease, box-shadow .2s ease; transform-style: preserve-3d; }
+.pill:hover { transform: perspective(600px) rotateX(12deg) translateZ(14px) translateY(-3px); box-shadow: 0 12px 22px rgba(47,42,38,0.1); }
+.pill:active { transform: perspective(600px) rotateX(4deg) translateZ(0) translateY(1px); box-shadow: none; }
+.pill.active { box-shadow: 0 6px 14px rgba(184,111,82,0.14); transform: translateZ(6px); }
 .btn-primary, .btn-secondary { transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease; }
 .notice { animation: fadeUp .35s ease both; }
 .key-box { animation: fadeUp .45s ease both; }
 
+/* Interactive tilt wrapper */
+.tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .3s ease;
+  will-change: transform;
+}
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.55), transparent 45%);
+  transition: opacity .3s ease;
+  z-index: 2;
+}
+.tilt:hover::after { opacity: 1; }
+.tilt > * { transform: translateZ(20px); }
+
+/* 3D flip-in entrances for grids */
+.grid-3 .reveal {
+  animation: flipIn3D .8s cubic-bezier(.22,1,.36,1) backwards;
+}
+@keyframes flipIn3D {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(-18deg) rotateY(12deg) translateY(36px) translateZ(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0) rotateY(0) translateY(0) translateZ(0);
+  }
+}
+.grid-3 .reveal.d1 { animation-delay: .05s; }
+.grid-3 .reveal.d2 { animation-delay: .15s; }
+.grid-3 .reveal.d3 { animation-delay: .25s; }
+
+/* Hero copy slides in with depth */
+.hero-copy .reveal.d1 { animation-name: slideInLeft3D; }
+.hero-copy .reveal.d2 { animation-name: slideInLeft3D; }
+.hero-copy .reveal.d3 { animation-name: slideInLeft3D; }
+.hero-copy .reveal.d4 { animation-name: slideInLeft3D; }
+.hero-copy .reveal.d5 { animation-name: slideInLeft3D; }
+@keyframes slideInLeft3D {
+  from { opacity: 0; transform: perspective(1200px) rotateY(14deg) rotateX(4deg) translateX(-36px) translateZ(-30px); }
+  to { opacity: 1; transform: perspective(1200px) rotateY(0) rotateX(0) translateX(0) translateZ(0); }
+}
+
+/* CTA gentle 3D sway */
+.cta-inner h2 {
+  animation: ctaSway 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+@keyframes ctaSway {
+  0%, 100% { transform: perspective(800px) rotateY(-2deg) rotateX(1deg); }
+  50% { transform: perspective(800px) rotateY(2deg) rotateX(-1deg); }
+}
+
+/* Thank-you 3D swing-in */
+.thank-you {
+  animation: swingIn .9s cubic-bezier(.22,1,.36,1) both;
+  transform-style: preserve-3d;
+}
+.thank-you .doodle-float { animation: buddySwing 4.5s ease-in-out infinite; transform-origin: 50% 20%; }
+@keyframes swingIn {
+  0% { opacity: 0; transform: perspective(1000px) rotateX(24deg) rotateY(-12deg) translateY(48px) scale(0.94); }
+  60% { opacity: 1; transform: perspective(1000px) rotateX(-4deg) rotateY(2deg) translateY(-6px) scale(1.01); }
+  100% { opacity: 1; transform: perspective(1000px) rotateX(0) rotateY(0) translateY(0) scale(1); }
+}
+@keyframes buddySwing {
+  0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+  50% { transform: translateY(-10px) rotate(6deg) scale(1.04); }
+}
+.thank-you .key-box {
+  animation: riseIn3D .7s cubic-bezier(.22,1,.36,1) .25s both;
+}
+@keyframes riseIn3D {
+  from { opacity: 0; transform: perspective(800px) rotateX(16deg) translateY(24px); }
+  to { opacity: 1; transform: perspective(800px) rotateX(0) translateY(0); }
+}
+
+/* Nav CTA 3D */
+.nav-cta {
+  transform-style: preserve-3d;
+  box-shadow: 0 8px 20px rgba(184,111,82,0.22), 0 3px 0 var(--clay-deep);
+  transition: transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease, background .18s ease;
+}
+.nav-cta:hover {
+  transform: perspective(600px) rotateX(14deg) translateZ(10px) translateY(-2px);
+  box-shadow: 0 16px 28px rgba(184,111,82,0.3), 0 5px 0 #6e3c2c;
+}
+.nav-cta:active {
+  transform: translateY(2px) translateZ(0);
+  box-shadow: 0 3px 8px rgba(184,111,82,0.18), 0 1px 0 var(--clay-deep);
+}
+
+/* Form field focus lift */
+.input:focus, .textarea:focus, .select:focus {
+  transform: perspective(700px) rotateX(4deg) translateZ(6px);
+}
+.input, .textarea, .select { transition: border-color .15s ease, box-shadow .15s ease, transform .25s cubic-bezier(.22,1,.36,1); }
+
+/* Checkbox rows 3D */
+.check-row {
+  transform-style: preserve-3d;
+  transition: transform .2s cubic-bezier(.22,1,.36,1);
+}
+.check-row:hover { transform: perspective(700px) rotateX(6deg) translateZ(8px); }
+.check-row input { transition: transform .2s ease; }
+.check-row:hover input { transform: scale(1.15) translateZ(12px); }
+
+/* Footer brand depth */
+.footer-brand {
+  transition: transform .3s cubic-bezier(.22,1,.36,1);
+  transform-style: preserve-3d;
+  display: inline-block;
+}
+.footer-brand:hover {
+  transform: perspective(600px) rotateX(12deg) rotateY(-6deg) translateZ(16px);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .doodle-float, .doodle-buddy, .doodle-sparkle, .doodle-heart, .doodle-cloud, .doodle-flower, .doodle-note, .reveal, .reveal-soft, .hero-badge, .notice, .key-box, .thank-you { animation: none !important; opacity: 1 !important; transform: none !important; }
-  .hero-note, .form-card, .card:hover, .card:active, .mini-card:hover, .btn-primary:hover, .btn-primary:active, .btn-secondary:hover, .btn-secondary:active { transform: none !important; }
-  .pill, .card, .btn-primary, .btn-secondary { transition: none !important; }
+  .doodle-float, .doodle-buddy, .doodle-sparkle, .doodle-heart, .doodle-cloud, .doodle-flower, .doodle-note, .reveal, .reveal-soft, .hero-badge, .notice, .key-box, .thank-you, .cta-inner h2, .thank-you .doodle-float, .thank-you .key-box { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .hero-note, .form-card, .card:hover, .card:active, .mini-card:hover, .btn-primary:hover, .btn-primary:active, .btn-secondary:hover, .btn-secondary:active, .pill:hover, .pill:active, .nav-cta:hover, .nav-cta:active, .tilt, .check-row:hover, .footer-brand:hover, .input:focus, .textarea:focus, .select:focus { transform: none !important; }
+  .pill, .card, .btn-primary, .btn-secondary, .tilt, .nav-cta { transition: none !important; }
+  .tilt::after { display: none; }
 }
 
 @media (max-width: 900px) {

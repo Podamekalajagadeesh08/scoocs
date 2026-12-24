@@ -11,7 +11,7 @@ export default function ShareClient() {
   const params = useSearchParams();
   const prompt = params.get("prompt") || "";
   const feeling = params.get("feeling") || "";
-  const initialEmotion = EMOTIONS.some((e) => e.value === feeling) ? feeling : "unspoken_thoughts";
+  const initialEmotion = EMOTIONS.some((e) => e.value === feeling) ? feeling : "other";
   const initialDesc = useMemo(() => {
     if (prompt) return `It happened when... ${prompt}\n\nI was feeling...\n\nWhat I never told anyone...`;
     if (feeling) return "It happened when...\n\nI was feeling...\n\nWhat I never told anyone...";
@@ -55,7 +55,7 @@ export default function ShareClient() {
               publicId={result.publicId}
               accessKey={result.accessKey}
               description={result.description}
-              onShareAnother={() => { setResult(null); setError(""); setForm({ title: "", emotion: "unspoken_thoughts", description: "", nickname: "", instagram: "", visibility: "private", confirmReal: false }); }}
+              onShareAnother={() => { setResult(null); setError(""); setForm({ title: "", emotion: "other", description: "", nickname: "", instagram: "", visibility: "private", confirmReal: false }); }}
             />
           </div>
         </div>
